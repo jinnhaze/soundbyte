@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block content %}
+<div id="delivery-loader" class="delivery-overlay">
+<div class="animation-wrapper">
+    <div class="plane-container">
+        <i class="fa-solid fa-plane-up flight-icon"></i>
+        <div class="engine-trail"></div>
+    </div>
+    <h2 class="shipping-text">Dispatching your SOUNDbyte...</h2>
+</div>
+</div>
+<div class="cart-scope">
+    <div class="cart-container-grid">
+        <div class="cart-items-section glass-panel">
+            <h1 class="glow-text">Delivery Details</h1>
+            <form method="POST" id="checkout-form" class="auth-form-side" style="background: transparent; padding: 20px 0;">
+                {% csrf_token %}
+                <div class="input-field">
+                    <label>Full Name</label>
+                    <input type="text" name="full_name" required>
+                </div>
+                <div class="input-field">
+                    <label>Shipping Address</label>
+                    <textarea name="address" class="qty-input" style="width: 100%; height: 100px; text-align: left;"></textarea>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="input-field">
+                        <label>City</label>
+                        <input type="text" name="city" required>
+                    </div>
+                    <div class="input-field">
+                        <label>ZIP Code</label>
+                        <input type="text" name="zip_code" required>
+                    </div>
+                </div>
+                <button type="submit" class="prime-btn checkout-glow-btn">CONFIRM ORDER</button>
+            </form>
+        </div>
+
+        <div class="cart-summary-section glass-panel">
+            <h2 class="summary-title">Final Summary</h2>
+            <div class="summary-row"><span>Order Total</span><span class="grand-total-price">₹{{ total }}</span></div>
+            <p style="color: #666; font-size: 0.8rem; margin-top: 20px;">
+                By clicking confirm, you agree to our premium shipping terms.
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('checkout-form');
+        const loader = document.getElementById('delivery-loader');
+
+        if (form) {
+            form.onsubmit = function(e) {
+                // 1. STOP the redirect
+                e.preventDefault();
+                console.log("FLYING NOW");
+
+                // 2. SHOW the black screen + plane
+                loader.style.setProperty('display', 'flex', 'important');
+
+                // 3. WAIT 4 seconds for the plane, then submit
+                setTimeout(function() {
+                    form.submit();
+                }, 4000);
+            };
+        }
+    });
+</script>
+{% endblock %}

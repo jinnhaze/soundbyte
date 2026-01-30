@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-page-container">
+    <div class="split-grid-box signup-reverse slide-left active">
+        
+        <div class="auth-form-side">
+            <h2 class="impact-text" style="font-size: 2.5rem; margin-bottom: 10px;">
+                SIGN <span class="highlight">UP</span>
+            </h2>
+            <p style="color: #666; margin-bottom: 30px;">
+                Already a member? <a href="{% url 'login' %}" style="color:orange; text-decoration:none;">Login</a>
+            </p>
+            
+            <form method="POST">
+                {% csrf_token %}
+                <div class="input-field">
+                    <label>Username</label>
+                    <input type="text" name="username" placeholder="Enter your name" required>
+                </div>
+                <div class="input-field">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="email@example.com" required>
+                </div>
+                <div class="input-field">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-auth-primary">Create Account</button>
+            </form>
+
+            <div class="social-login" style="text-align:center; margin-top: 25px;">
+                <p style="color:#444; font-size: 0.8rem;">OR JOIN WITH</p>
+                <div class="social-btns">
+                    <button type="button" class="social-btn"><i class="fa-brands fa-google"></i> Google</button>
+                    <button type="button" class="social-btn"><i class="fa-brands fa-facebook"></i> Facebook</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-visual signup-image"></div>
+
+    </div>
+</div>
+{% endblock %}

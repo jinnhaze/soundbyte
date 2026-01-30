@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="cart-scope"> 
+    <div class="cart-container-grid"> 
+        <div class="cart-items-section glass-panel">
+            <div class="cart-header-mini">
+                <h1 class="glow-text">Your Shopping Bag</h1>
+                <span class="item-count-badge">{{ cart_items|length }} ITEMS</span>
+            </div>
+
+            <div class="items-scroll-area">
+                {% for item in cart_items %}
+                <div class="cart-item-card">
+                    <div class="item-visual">
+                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                    </div>
+                    
+                    <div class="item-details">
+                        <div class="item-info-top">
+                            <span class="item-brand">{{ item.product.brand }}</span>
+                            <h3 class="item-name">{{ item.product.name }}</h3>
+                        </div>
+                        
+                        <div class="item-controls">
+                            <div class="qty-capsule">
+                                <a href="{% url 'update_cart' item.pk 'decrease' %}" class="cap-btn minus">
+                                    <i class="fa-solid fa-minus"></i>
+                                </a>
+                                <span class="cap-value">{{ item.quantity }}</span>
+                                <a href="{% url 'update_cart' item.pk 'increase' %}" class="cap-btn plus">
+                                    <i class="fa-solid fa-plus"></i>
+                                </a>
+                            </div>
+                            <div class="item-price">₹{{ item.product.price }}</div>
+                        </div>
+                    </div>
+
+                    <div class="item-actions">
+                        <a href="{% url 'remove_item' item.pk %}" class="remove-btn-icon">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </a>
+                        <div class="item-subtotal">₹{{ item.subtotal }}</div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="empty-state" style="text-align: center; padding: 40px;">
+                    <p style="color: #888;">Your bag is empty.</p>
+                    <a href="{% url 'home' %}" class="prime-btn" style="margin-top: 15px;">CONTINUE SHOPPING</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="cart-summary-section glass-panel">
+            <h2 class="summary-title">Order Summary</h2>
+            <div class="summary-row"><span>Subtotal</span><span>₹{{ total }}</span></div>
+            <div class="summary-row"><span>Shipping</span><span class="free-label">FREE</span></div>
+            <hr class="summary-divider">
+            <div class="summary-row total-row">
+                <span>Total</span>
+                <span class="grand-total-price">₹{{ total }}</span>
+            </div>
+
+{% if cart_items %}
+    <a href="{% url 'checkout' %}" class="prime-btn checkout-glow-btn">
+        <span>SECURE CHECKOUT</span>
+        <i class="fa-solid fa-lock"></i>
+    </a>
+{% else %}
+    <a href="{% url 'home' %}" class="prime-btn discover-btn">
+        DISCOVER HEADPHONES
+    </a>
+{% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

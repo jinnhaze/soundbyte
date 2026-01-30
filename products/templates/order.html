@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="order-history-container">
+    <h1 class="glow-text" style="margin-bottom: 40px;">Order History</h1>
+    
+    {% for order in orders %}
+    <div class="order-card">
+        <div class="order-header">
+            <div>
+                <span class="order-id">Order #{{ order.id }}</span>
+                <p class="arrival-tag">Arriving: {{ order.get_delivery_date|date:"d M Y" }}</p>
+            </div>
+            <span class="order-status">{{ order.status }}</span>
+        </div>
+
+        <div class="order-body">
+            {% for item in order.items.all %}
+            <div class="item-row">
+                <span class="item-info">{{ item.product.name }} (x{{ item.quantity }})</span>
+                <span class="item-price">₹{{ item.price }}</span>
+            </div>
+            {% endfor %}
+            
+            <div style="text-align: right; margin-top: 15px; border-top: 1px solid #222; padding-top: 10px;">
+                <span style="color: #666; font-size: 0.8rem;">Total Amount:</span>
+                <span class="highlight" style="font-size: 1.2rem; margin-left: 10px;">₹{{ order.total_amount }}</span>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="glass-panel" style="text-align: center; padding: 50px;">
+        <p>No orders found. Time to grab some gear!</p>
+        <a href="{% url 'home' %}" class="btn-hero" style="margin-top: 20px; opacity: 1;">Shop Now</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

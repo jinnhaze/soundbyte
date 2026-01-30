@@ -1,0 +1,69 @@
+{% extends 'base.html' %} 
+{% load static %}
+{% block content %}
+
+    <section class="hero-section">
+        <div class="hero-bg-text">SOUND</div>
+
+        <div class="hero-image-container">
+            <div class="energy-ring ring-orbit-1"></div>
+            <div class="energy-ring ring-orbit-2"></div>
+            <div class="energy-ring ring-orbit-3"></div>
+            
+            <img src="{% static 'images/hero-headphone.png' %}" alt="Headphone Model" class="floating-headphone">
+        </div>
+
+        <div class="hero-content">
+            <h1>Level Up Your <span class="highlight">Audio</span></h1>
+            <p style="color: #ccc; margin-bottom: 10px;">Premium sound tailored for you.</p>
+            <a href="#products" class="btn-hero">Shop Now</a>
+        </div>
+
+        <div class="scroll-indicator">
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <section class="mission-section">
+        <h2 class="impact-text reveal">
+            Redefine Your <br> 
+            <span style="color: orange;">Soundscape</span>
+        </h2>
+        
+        <p class="sub-text reveal" style="transition-delay: 0.2s;">
+            We don't just build headphones. We craft audio experiences 
+            that transport you to another dimension. Precision engineering 
+            meets bespoke design.
+        </p>
+    </section>
+
+    <div id="products" class="products-container">
+        <h1 class="page-title">Featured Collection</h1>
+        
+        <div class="grid">
+            {% for headphone in headphones %}
+                <div class="card">
+                    <img src="{{ headphone.image.url }}" alt="{{ headphone.name }}">
+                    <h3>{{ headphone.name }}</h3>
+                    <p class="brand">{{ headphone.brand }}</p>
+                    <p class="price">₹{{ headphone.price }}</p>
+                    <a href="{% url 'product_detail' headphone.id %}" class="btn-view">View</a>
+                </div>
+            {% empty %}
+                <p style="text-align: center; width: 100%;">No products found.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        });
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    </script>
+
+{% endblock %}

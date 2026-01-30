@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="product-scope"> <div class="glass-card"> <div class="gallery-engine">
+            <div class="thumb-strip">
+                <img src="{{ product.image.url }}" class="v-thumb active" onclick="preview(this)">
+                {% for extra in product.images.all %}
+                    <img src="{{ extra.image.url }}" class="v-thumb" onclick="preview(this)">
+                {% endfor %}
+            </div>
+            <div class="hero-viewer">
+                <img src="{{ product.image.url }}" id="view-port" alt="{{ product.name }}">
+            </div>
+        </div>
+
+        <div class="specs-engine">
+            <span class="badge">{{ product.brand|upper }} OFFICIAL</span>
+            <h1 class="main-title">{{ product.name }}</h1>
+            <div class="pricing-tier">
+                <span class="curr">₹</span><span class="price-val">{{ product.price }}</span>
+            </div>
+
+            <div class="description-blob">
+                <h4>PRODUCT DESCRIPTION</h4>
+                <p>{{ product.description }}</p>
+            </div>
+<form action="{% url 'add_to_cart' product.pk %}" method="POST" class="purchase-form">
+    {% csrf_token %}
+    
+    <div class="qty-selection-wrapper">
+        <label for="qty-select">Quantity:</label>
+        <div class="custom-select-container">
+            <select name="quantity" id="qty-select" class="bespoke-dropdown">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10+</option>
+            </select>
+            <i class="fa-solid fa-chevron-down select-icon"></i>
+        </div>
+    </div>
+
+    <button type="submit" class="prime-btn">ADD TO CART</button>
+</form>
+
+<div class="secondary-actions">
+    <a href="{% url 'cart_summary' %}" class="btn-view-cart-bespoke">
+        VIEW CART <i class="fa-solid fa-bag-shopping"></i>
+    </a>
+</div>
+
+<div class="footer-navigation">
+    <a href="{% url 'home' %}" class="back-link-bespoke">← Back to Store</a>
+</div>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function preview(element) {
+        document.getElementById('view-port').src = element.src;
+        document.querySelectorAll('.v-thumb').forEach(t => t.classList.remove('active'));
+        element.classList.add('active');
+    }
+</script>
+{% endblock %}

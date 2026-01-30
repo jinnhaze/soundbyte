@@ -1,0 +1,1524 @@
+/* =========================================
+   1. GLOBAL & RESET
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+a {
+    text-decoration: none !important; /* Forces all links to hide underlines */
+    color: inherit; /* Makes links take the color of their container */
+}
+
+
+
+html {
+    scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+}
+
+body {
+    background-color: #050505; /* Deep black/grey */
+    color: white;
+    overflow-x: hidden; /* Prevents horizontal scrollbars */
+}
+
+/* =========================================
+   2. PREMIUM NAVBAR (Glass + Fade Up)
+   ========================================= */
+.navbar {
+    background-color: rgba(0, 0, 0, 0.85); /* Semi-transparent */
+    backdrop-filter: blur(12px);            /* Frosted glass effect */
+    height: 80px;
+    padding: 0 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed; /* Sticks to top */
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Links & Fade Up Animation */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+}
+
+.nav-links li a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.nav-links li a:hover {
+    color: white;
+    transform: translateY(-3px); /* The Fade Up Move */
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* --- COMPOSITE LOGO STYLING --- */
+
+/* --- BIGGER & CLOSER LOGO --- */
+
+.logo-container {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0px; /* Removes flex gap */
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* The Icon */
+.logo-img {
+    height: 65px; /* Bigger Icon */
+    width: auto;
+    object-fit: contain;
+    
+    /* CRITICAL FIX: Pulls the text closer to hide the gap */
+    margin-right: -35px; 
+    
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.2));
+}
+
+/* The Text */
+.logo-text {
+    color: white;
+    font-size: 2.2rem; /* Bigger Text */
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0px; /* Tightens the letters */
+    line-height: 1;
+    
+    /* Optional: If it's still too far, add negative margin here too */
+    /* margin-left: -5px; */
+}
+
+.logo-text .highlight {
+    font-weight: 400;
+}
+
+/* Hover Effect */
+.logo-container:hover {
+    transform: translateX(-50%) scale(1.1); /* Zooms in more */
+    
+}
+
+/* Right Icons & Fade Up */
+.nav-right {
+    display: flex;
+    gap: 25px;
+    color: #ccc;
+    font-size: 1.1rem;
+}
+
+.nav-right i {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-right i:hover {
+    color: orange;
+    transform: translateY(-3px);
+}
+.nav-right a{
+    color: inherit; /* Inherits color from nav-right */
+    text-decoration: none;
+
+}
+/* Spacer to prevent content hiding behind fixed navbar */
+body::before {
+    content: "";
+    display: block;
+    height: 80px;
+}
+
+/* =========================================
+   3. HERO SECTION (3D Holographic)
+   ========================================= */
+.hero-section {
+    position: relative;
+    height: 90vh; /* Tall hero section */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #1a1a1a 0%, #000 80%);
+}
+
+/* Background Watermark */
+.hero-bg-text {
+    position: absolute;
+    font-size: 18vw;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.02);
+    text-transform: uppercase;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* 3D Image Container */
+.hero-image-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.floating-headphone {
+    width: 450px;
+    max-width: 85vw;
+    filter: drop-shadow(0 20px 50px rgba(0, 0, 0, 0.8));
+    animation: float 5s ease-in-out infinite;
+    mix-blend-mode: screen; /* Helps blend black backgrounds if needed */
+}
+
+/* The Holographic Rings */
+.energy-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: transparent;
+    pointer-events: none;
+}
+
+.ring-orbit-1 { /* Cyan Horizontal */
+    width: 580px;
+    height: 580px;
+    border: 1px solid rgba(255, 238, 0, 0.1);
+    border-top: 2px solid #ffd103;
+    border-bottom: 2px solid orange;
+    box-shadow: 0 0 15px  orange(0, 243, 255, 0.4);
+    animation: rotate-3d-1 10s linear infinite;
+}
+
+.ring-orbit-2 { /* Purple Vertical */
+    width: 520px;
+    height: 520px;
+    border: 1px solid rgba(243, 239, 244, 0.1);
+    border-left: 2px solid #e5d9eb;
+    border-right: 2px solid #ffffff;
+    box-shadow: 0 0 15px rgba(237, 235, 238, 0.4);
+    animation: rotate-3d-2 12s linear infinite;
+}
+
+.ring-orbit-3 { /* Inner Dashed */
+    width: 420px;
+    height: 420px;
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+    animation: spin-flat 20s linear infinite;
+}
+
+/* Hero Content (Text & Button) */
+.hero-content {
+    position: absolute;
+    bottom: 12%;
+    z-index: 3;
+    text-align: center;
+    width: 100%;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: slideUp 1s ease-out forwards;
+    font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-style: normal
+}
+
+.highlight { 
+    color: orange;
+      font-family: "Poppins", sans-serif;
+  font-weight: 800;
+  font-style: normal
+ }
+
+.hero-content  p {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  opacity: 0.8;
+ 
+ }
+
+.btn-hero {
+    display: inline-block;
+    padding: 14px 40px;
+    background: white;
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 30px;
+    margin-top: 25px;
+    transition: all 0.3s ease;
+    animation: slideUp 1s ease-out 0.4s forwards; /* Slight delay */
+    opacity: 0;
+    font-family: "Poppins", sans-serif;
+}
+
+.btn-hero:hover {
+    background: orange;
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 165, 0, 0.3);
+}
+
+.btn-hero:active {
+    transform:  scale(0.97);
+    box-shadow: 7px 5px 56px -10px #ffae00;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+    color: rgba(255, 255, 255, 0.4);
+    animation: bounce 2s infinite;
+}
+
+/* =========================================
+   4. MISSION SECTION (Scroll Reveal Text)
+   ========================================= */
+.mission-section {
+    padding: 120px 50px;
+    background-color: #0a0a0a;
+    text-align: center;
+
+
+}
+
+.impact-text {
+    font-size: 4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    color: white;
+    margin-bottom: 25px;
+    animation: appear 5s linear;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+    font-family: "Poppins", sans-serif;
+}
+
+.sub-text {
+    
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+
+    color: #888;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+     animation: appear 5s linear;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+}
+
+/* Reveal Animation Classes */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease-out;
+      font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   5. PRODUCT GRID
+   ========================================= */
+.products-container {
+    padding: 50px;
+    max-width: 1400px;
+    margin: 0 auto;
+    animation: appear 5s linear;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: #fff;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 40px;
+}
+
+.card {
+    background-color: #111;
+    border: 1px solid #222;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-color: #333;
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.brand { color: #666; font-size: 0.9rem; margin-bottom: 15px; }
+.price { font-size: 1.3rem; font-weight: bold; margin-bottom: 20px; }
+
+.btn-view {
+    display: inline-block;
+    background-color: #222;
+    color: white;
+    padding: 10px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.btn-view:hover {
+     background-color: orange;
+    box-shadow: 0 5px 15px rgba(255, 165, 0, 0.3);
+     }
+.btn-view:active {
+    transform: scale(0.97);
+    box-shadow: 7px 5px 56px -10px #ff8503;
+}
+/* --- THE EXACT SPLIT-BOX UI --- */
+
+/* --- SOUNDBYTE DARK SPLIT-GRID AUTH --- */
+
+.auth-page-container {
+    background: #050505; /* Matches your site background */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.split-grid-box {
+    display: flex;
+    background: #111; /* Dark Grey/Black Box */
+    width: 1000px;
+    height: 680px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.05); /* Subtle border */
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+}
+
+/* LEFT SIDE: The Glowing Visual */
+.auth-visual {
+    flex: 1.1;
+    background: url('/static/images/headphone_girl.png') center/cover no-repeat;
+    background-color: #000;
+    margin: 15px;
+    border-radius: 25px;
+    position: relative;
+    /* Adds the orange glow behind the image */
+    box-shadow: inset 0 0 50px rgba(255, 165, 0, 0.2); 
+}
+
+/* Specific image for the Signup page */
+.auth-visual.signup-image {
+    background: url('/static/images/headphone_girl1.png') center/cover no-repeat !important;
+    /* Optional: Add a different glow color for signup */
+    box-shadow: inset 0 0 50px rgba(255, 165, 0, 0.3); 
+}
+
+/* RIGHT SIDE: The Form */
+.auth-form-side {
+    flex: 1;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #111;
+    color: rgb(255, 248, 248);
+}
+
+.input-field { 
+    margin-bottom: 25px; text-align: left;
+ }
+
+ /* --- FIX AUTOFILL WHITE BACKGROUND --- */
+
+/* This targets the input when the browser fills it automatically */
+/* Removes white background during autofill and initial load */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus {
+    -webkit-text-fill-color: white !important;
+    -webkit-box-shadow: 0 0 0px 1000px #0d0d0d inset !important; /* Force internal black shadow */
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+.input-field input {
+    width: 100%;
+    padding: 15px 25px;
+    background: #0d0d0d !important; /* Slightly lighter black for contrast */
+    border: 1px solid #333;
+    border-radius: 50px;
+    color: #ffffff !important;      /* CHANGED TO WHITE so you can see text */
+    font-size: 1rem;
+    transition: 0.3s;
+}
+.input-field label {
+    display: block;
+    color: #ffffff;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.input-field input {
+    width: 100%;
+    padding: 15px 25px;
+    background: #000000; /* Deep black inputs */
+    border: 1px solid #333;
+    border-radius: 50px; /* Pill shaped */
+    color: rgb(255, 255, 255);
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.input-field input:focus {
+    border-color: orange !important; /* Forces your brand color */
+    outline: none !important;        /* Removes the default blue border */
+    background: #ffffff;             /* Keeps the box black */
+    
+    /* The Glow: Horizontal, Vertical, Blur, Spread, Color(RGBA) */
+    box-shadow: 0 0 20px 2px rgba(255, 165, 0, 0.4) !important;
+    
+    transition: all 0.3s ease;
+}
+
+/* Action Button */
+.btn-auth-primary {
+    width: 100%;
+    padding: 16px;
+    background: orange; /* Brand primary */
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.3s, background 0.3s;
+    margin-top: 10px;
+}
+
+.btn-auth-primary:hover {
+    background: #e69500;
+    transform: translateY(-3px);
+}
+
+/* Social Login Buttons */
+.social-btns {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-btn {
+    flex: 1;
+    padding: 12px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: #ccc;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.social-btn:hover {
+    background: #222;
+    color: white;
+    border-color: #444;
+}
+/* Container positioning */
+.user-menu-container {
+    position: relative;
+    display: inline-block;
+}
+
+/* The Main Input Box (Dropdown) */
+.dropdown-menu.input {
+    display: none; /* Hidden by default */
+    position: absolute;
+    right: 0;
+    top: 45px;
+    z-index: 1000;
+    
+    /* Uiverse Base Styles */
+    flex-direction: column;
+    width: 200px;
+    background-color: #000000;
+    justify-content: center;
+    border-radius: 5px;
+    border: 1px solid #30363d;
+    box-shadow: 0px 8px 24px rgba(0,0,0,0.5);
+}
+
+/* Individual Links */
+.dropdown-menu.input .value {
+    background-color: transparent;
+    border: none;
+    padding: 10px;
+    color: white !important;
+    text-decoration: none !important;
+    display: flex;
+    position: relative;
+    gap: 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+    align-items: center;
+    transition: 200ms;
+}
+
+/* Hover & Active States */
+.value:not(:active):hover,
+.value:focus {
+    background-color: #000000;
+    color: white !important;
+}
+
+.value:focus,
+.value:active {
+    background-color: #1A1F24;
+    outline: none;
+}
+
+/* The Blue Side Indicator */
+.value::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 2px;
+    width: 3px;
+    height: 70%;
+    background-color: #ffd500;
+    border-radius: 5px;
+    opacity: 0;
+}
+
+.value:hover::before {
+    opacity: 1;
+}
+
+/* Icon Sizing */
+.value svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* The Blur Effect on siblings */
+.dropdown-menu.input:hover > :not(.value:hover) {
+    transition: 300ms;
+    filter: blur(1.5px);
+    transform: scale(0.98, 0.98);
+}
+
+/* JavaScript Toggle Class */
+.show-dropdown {
+    display: flex !important;
+}
+
+/* --- THE FINAL SIGNUP FLIP --- */
+
+/* This forces the signup box to use normal order (Form then Image) */
+.signup-reverse {
+    display: flex !important;
+    flex-direction: row !important; /* Forces standard left-to-right order */
+}
+
+/* Specific spacing for when the image is on the right */
+.signup-reverse .auth-visual {
+    margin-left: 0 !important;
+    margin-right: 15px !important;
+}
+
+/* Ensure the form stays aligned to the left side of the box */
+.signup-reverse .auth-form-side {
+    order: 1 !important;
+}
+
+.signup-reverse .auth-visual {
+    order: 2 !important;
+}
+/* Fix the massive image issue */
+.product-scope { padding: 40px; background: #000; display: flex; justify-content: center; }
+
+.glass-card {
+    background: #121212; border: 1px solid #2a2a2a; border-radius: 25px;
+    display: flex; width: 100%; max-width: 1150px; padding: 40px; gap: 40px;
+}
+
+/* Gallery Section */
+.gallery-engine { display: flex; gap: 20px; flex: 1.2; }
+.thumb-strip { display: flex; flex-direction: column; gap: 10px; }
+.v-thumb {
+    width: 70px; height: 70px; object-fit: cover; border-radius: 10px;
+    cursor: pointer; border: 2px solid transparent; background: #1a1a1a;
+}
+.v-thumb.active { border-color: #ff9f00; }
+
+/* Main Image Fix (Prevents Explosion) */
+.hero-viewer {
+    background: #1a1a1a; border-radius: 20px; flex: 1;
+    display: flex; align-items: center; justify-content: center; height: 500px;
+}
+.hero-viewer img { max-width: 90%; max-height: 90%; object-fit: contain; }
+
+/* Right Side Info */
+.specs-engine { flex: 1; color: white; }
+.main-title { font-size: 38px; margin: 10px 0; }
+.pricing-tier { font-size: 32px; color: #ff9f00; font-weight: bold; margin-bottom: 20px; }
+.description-blob p { color: #888; line-height: 1.6; margin-top: 10px; }
+.prime-btn {
+    background: #ff9f00; border: none; padding: 15px 40px; width: 100%;
+    border-radius: 30px; font-weight: bold; cursor: pointer; margin-top: 20px;
+}
+
+/* Triggers the Slide-In for the Login Image (Left) */
+.animate-image {
+    animation: formSlideIn 1s ease-out forwards; /* Using your existing formSlideIn keyframe */
+}
+
+/* Triggers the Slide-In for the Login Form (Right) */
+.animate-form {
+    animation: imageSlideIn 1s ease-out forwards; /* Using your existing imageSlideIn keyframe */
+}
+
+/* Optional: Add a slight scale-up to the whole container on load */
+.split-grid-box {
+    animation: appear 0.8s ease-out; /* Using your existing appear keyframe */
+}
+
+/* --- PREMIUM CART LAYOUT --- */
+.cart-scope {
+    background: #050505;
+    min-height: 100vh;
+    padding: 120px 5% 50px;
+}
+
+.cart-container-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr;
+    gap: 30px;
+    max-width: 1300px;
+    margin: 0 auto;
+    animation: slideInRight 0.8s ease-out forwards;
+}
+
+.glass-panel {
+    background: rgba(17, 17, 17, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 30px;
+    padding: 40px;
+}
+
+/* Items List */
+.cart-header-mini {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.glow-text { font-size: 2rem; text-shadow: 0 0 20px rgba(255, 255, 255, 0.1); }
+.item-count-badge { background: orange; color: black; padding: 4px 12px; border-radius: 20px; font-weight: 800; font-size: 0.7rem; }
+
+.cart-item-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background: rgba(255, 255, 255, 0.02);
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.cart-item-card:hover { background: rgba(255, 255, 255, 0.05); transform: scale(1.01); }
+
+.item-visual img { width: 100px; height: 100px; object-fit: contain; }
+
+.item-details { flex: 1; }
+.item-brand { color: orange; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
+.item-name { font-size: 1.2rem; margin: 5px 0; }
+
+.qty-pill { background: #000; padding: 5px 15px; border-radius: 50px; border: 1px solid #222; font-size: 0.8rem; display: inline-block; }
+.item-price { margin-top: 10px; font-weight: 700; color: #666; }
+
+.item-actions { text-align: right; }
+.remove-btn-icon { color: #444; font-size: 1.1rem; transition: 0.3s; }
+.remove-btn-icon:hover { color: #ff4d4d; }
+.item-subtotal { margin-top: 15px; font-size: 1.2rem; font-weight: 800; color: white; }
+
+/* Summary Side */
+.summary-title { margin-bottom: 30px; font-size: 1.5rem; }
+.summary-row { display: flex; justify-content: space-between; margin-bottom: 12px; color: #888; }
+.free-label { color: #00ff88; font-weight: 800; }
+.summary-divider { border: 0; border-top: 1px solid #222; margin: 20px 0; }
+
+.total-row { color: white; font-size: 1.4rem; font-weight: 800; }
+.grand-total-price { color: orange; font-size: 2rem; }
+
+.checkout-glow-btn {
+    width: 100%;
+    margin-top: 30px;
+    padding: 20px;
+    background: linear-gradient(90deg, orange, #ff8c00);
+    box-shadow: 0 10px 30px rgba(255, 165, 0, 0.3);
+}
+
+.payment-badges {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+    font-size: 1.5rem;
+    color: #333;
+}
+
+/* --- ANIMATION: Apply to the Glass Card --- */
+.glass-card {
+    animation: slideInRight 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    opacity: 0; /* Starts hidden and glides in */
+}
+
+/* --- QUANTITY INPUT STYLING --- */
+.qty-control {
+    margin-bottom: 20px;
+}
+
+.qty-control label {
+    display: block;
+    font-size: 0.7rem;
+    color: #555;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.qty-input {
+    width: 70px;
+    padding: 12px;
+    background: #050505;
+    border: 1px solid #333;
+    border-radius: 10px;
+    color: white;
+    text-align: center;
+    outline: none;
+    transition: 0.3s;
+}
+
+.qty-input:focus {
+    border-color: orange;
+    box-shadow: 0 0 10px rgba(255, 165, 0, 0.2);
+}
+/* --- INTERACTIVE QUANTITY PILL --- */
+.qty-pill-interactive {
+    background: #000;
+    padding: 8px 15px;
+    border-radius: 50px;
+    border: 1px solid #222;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: fit-content;
+}
+
+.qty-btn {
+    color: #666;
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+.qty-btn:hover {
+    color: orange;
+    transform: scale(1.2);
+}
+
+.qty-val {
+    color: white;
+    font-weight: 700;
+    font-size: 0.9rem;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* --- THE SOUNDBYTE CAPSULE --- */
+.qty-capsule {
+    display: flex;
+    align-items: center;
+    background: #0a0a0a; 
+    border: 1px solid #222;
+    border-radius: 50px; 
+    padding: 4px;
+    width: fit-content;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.8);
+    transition: 0.3s ease;
+}
+
+.qty-capsule:hover {
+    border-color: orange;
+    box-shadow: 0 0 15px rgba(255, 165, 0, 0.15);
+}
+
+.cap-btn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #161616;
+    color: #666;
+    text-decoration: none;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.cap-btn:hover {
+    background: orange;
+    color: black;
+    transform: scale(1.1);
+}
+
+.cap-value {
+    color: white;
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 0 15px;
+    min-width: 45px;
+    text-align: center;
+}
+
+/* Red Glow for Trash Icon */
+.remove-btn-icon:hover {
+    color: #ff4d4d;
+    filter: drop-shadow(0 0 5px rgba(255, 77, 77, 0.4));
+}
+/* --- BACK TO STORE UPDATE --- */
+.footer-navigation {
+    margin-top: 25px;
+}
+
+.back-link-bespoke {
+    color: #444;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.back-link-bespoke:hover {
+    color: orange;
+    padding-left: 5px; /* Subtle movement on hover */
+}
+
+/* --- SECONDARY VIEW CART BUTTON --- */
+
+.secondary-actions {
+    margin-top: 15px;
+}
+
+.btn-view-cart-bespoke {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: #000; /* Deep black background */
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+    border: 1px solid #333; /* Subtle border for definition */
+    border-radius: 50px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.btn-view-cart-bespoke i {
+    margin-left: 10px;
+    font-size: 0.8rem;
+    color: orange; /* Small hint of brand color on the icon */
+}
+
+.btn-view-cart-bespoke:hover {
+    background: #111;
+    border-color: orange; /* Glows orange on hover to match brand */
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* --- ANIMATED SUCCESS TOAST --- */
+.message-container {
+    position: fixed;
+    top: 100px;
+    right: 30px;
+    z-index: 9999;
+}
+
+.toast-message {
+    background: #111;
+    color: white;
+    padding: 20px 30px;
+    border-radius: 15px;
+    border-left: 5px solid orange;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    animation: slideInRight 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    position: relative;
+    overflow: hidden;
+}
+
+.toast-message i { color: #00ff88; font-size: 1.2rem; }
+
+.progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: orange;
+    width: 100%;
+    animation: timerBar 4s linear forwards;
+}
+.search-form {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #333;
+    border-radius: 50px;
+    padding: 5px 15px;
+    transition: width 0.4s ease;
+    width: 45px; /* Collapsed width */
+    overflow: hidden;
+}
+
+.search-form:hover, .search-form:focus-within {
+    width: 220px; /* Expanded width */
+    border-color: orange;
+}
+
+.search-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    width: 100%;
+    padding-left: 10px;
+}
+
+/* --- UNIQUE FLOATING SEARCH CAPSULE --- */
+.nav-search-container {
+    display: flex;
+    align-items: center;
+    margin-right: 20px; /* Spacing from the bag icon */
+}
+
+.search-capsule {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid #222;
+    border-radius: 50px; /* Matches your Add to Cart pill shape */
+    padding: 2px 5px 2px 20px;
+    height: 42px;
+    width: 240px; /* Aligned with standard button widths */
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.search-capsule:focus-within {
+    border-color: orange;
+    background: #000;
+    box-shadow: 0 0 15px rgba(255, 165, 0, 0.2);
+    width: 280px; /* Subtle expansion for a premium feel */
+}
+
+.search-input-field {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 0.85rem;
+    width: 100%;
+    font-weight: 500;
+}
+
+.search-icon-btn {
+    background: #111;
+    border: none;
+    color: #555;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-capsule:focus-within .search-icon-btn {
+    background: orange;
+    color: black;
+}
+
+.search-icon-btn:hover {
+    transform: scale(1.1);
+}
+
+.checkout-glow-btn {
+    width: 100%;
+    margin-top: 30px;
+    padding: 20px;
+    background: linear-gradient(90deg, #ff9f00, #ff8c00); /* Your brand orange */
+    color: #000000 !important; /* FORCES TEXT TO BLACK */
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255, 165, 0, 0.3);
+    transition: 0.3s ease;
+}
+
+.checkout-glow-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(255, 165, 0, 0.5);
+    color: #000000; /* Keeps text black on hover */
+}
+/* --- GLOBAL DELIVERY OVERLAY --- */
+.delivery-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background: #050505 !important;
+    z-index: 2147483647 !important; /* Forces it over the navbar */
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- REALISTIC JET FLIGHT --- */
+@keyframes flightTakeOff {
+    0% { 
+        transform: translateX(-120vw) translateY(100px) rotateX(20deg) rotateZ(15deg) scale(0.8); 
+        opacity: 0; 
+    }
+    /* Plane enters and levels out slightly */
+    20% { 
+        opacity: 1; 
+        transform: translateX(-40vw) translateY(20px) rotateX(10deg) rotateZ(5deg) scale(1);
+    }
+    /* Banking move: Plane tilts its wings as it passes the center */
+    50% { 
+        transform: translateX(0) translateY(0) rotateX(0deg) rotateZ(-10deg) scale(1.2); 
+    }
+    /* Acceleration: Plane points nose up and shrinks as it flies away */
+    100% { 
+        transform: translateX(120vw) translateY(-250px) rotateX(-20deg) rotateZ(-20deg) scale(0.5); 
+        opacity: 0; 
+    }
+}
+
+.flight-icon {
+    font-size: 100px !important;
+    color: orange !important;
+    filter: drop-shadow(0 10px 20px rgba(255, 165, 0, 0.5)); /* Adds engine glow */
+    /* Use 'cubic-bezier' for realistic acceleration (slow start, fast finish) */
+    animation: flightTakeOff 4s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards !important;
+}
+
+.plane-container {
+    position: relative;
+    display: inline-block;
+}
+
+.engine-trail {
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    width: 200px;
+    height: 4px;
+    background: linear-gradient(to right, transparent, rgba(255, 165, 0, 0.8));
+    filter: blur(4px);
+    border-radius: 50%;
+    transform-origin: right;
+    animation: trailGrow 4s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+}
+
+.status-track {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin-top: 30px;
+}
+
+/* The connecting line */
+.status-track::before {
+    content: '';
+    position: absolute;
+    top: 20px; left: 0;
+    width: 100%; height: 2px;
+    background: #222;
+    z-index: 1;
+}
+
+.step {
+    z-index: 2;
+    text-align: center;
+    color: #555;
+    font-size: 0.7rem;
+}
+
+.step i {
+    background: #111;
+    width: 40px; height: 40px;
+    line-height: 40px;
+    border-radius: 50%;
+    border: 2px solid #222;
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+
+/* When a step is reached */
+.step.active { color: orange; }
+.step.active i {
+    border-color: orange;
+    color: orange;
+    box-shadow: 0 0 15px rgba(255, 165, 0, 0.3);
+}
+
+/* --- ORDER HISTORY STYLING --- */
+.order-history-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.order-card {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 25px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.order-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 165, 0, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #222;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.order-id {
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.order-status {
+    background: orange;
+    color: black;
+    padding: 5px 15px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.arrival-tag {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.item-info {
+    color: #ccc;
+    font-weight: 500;
+}
+
+.item-price {
+    color: white;
+    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+}
+
+.checkout-glow-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px; /* Space between text and lock icon */
+    width: 100%; /* Makes button fill the sidebar width */
+    background: #ffa500;
+    color: #000;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 15px;
+    border-radius: 50px;
+    margin-top: 25px;
+    transition: 0.3s;
+    /* The premium glow from your screenshot */
+    box-shadow: 0 4px 20px rgba(255, 165, 0, 0.4);
+}
+
+.checkout-glow-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 30px rgba(255, 165, 0, 0.6);
+}
+
+.checkout-glow-btn i {
+    font-size: 0.9rem;
+}
+@keyframes trailGrow {
+    0% { transform: scaleX(0); opacity: 0; }
+    20% { opacity: 1; transform: scaleX(1); }
+    100% { transform: scaleX(2) translateX(200px); opacity: 0; }
+}
+
+@keyframes timerBar {
+    from { width: 100%; }
+    to { width: 0%; }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(100px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+/* Keyframes for the Form */
+@keyframes formSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateX(-50px); /* Slides from the left inside the box */
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Keyframes for the Image */
+@keyframes imageSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateX(80px); /* Slides from the right inside the box */
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Specific flip for Signup: Form comes from right, Image from left */
+.signup-reverse .auth-form-side {
+    animation: formSlideInSignup 0.9s ease forwards;
+}
+
+/* --- AMAZON-STYLE QUANTITY DROPDOWN --- */
+
+.qty-selection-wrapper {
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.qty-selection-wrapper label {
+    font-size: 0.9rem;
+    color: #888;
+    font-weight: 600;
+}
+
+.custom-select-container {
+    position: relative;
+    width: 100px;
+}
+
+.bespoke-dropdown {
+    width: 100%;
+    padding: 10px 15px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: white;
+    appearance: none; /* Removes default arrow */
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.bespoke-dropdown:hover {
+    background: #222;
+    border-color: orange;
+}
+
+.bespoke-dropdown:focus {
+    outline: none;
+    border-color: orange;
+    box-shadow: 0 0 10px rgba(255, 165, 0, 0.2);
+}
+
+/* Custom Arrow Icon */
+.select-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.7rem;
+    color: orange;
+    pointer-events: none;
+}
+
+/* Styling the options list (limited browser support, but keeps it dark) */
+.bespoke-dropdown option {
+    background: #111;
+    color: white;
+    padding: 10px;
+}
+/* Specifically targeting the Add to Cart button in the product detail page */
+.purchase-form .prime-btn {
+    background: #ffa500; /* Match the orange from your checkout button */
+    color: #000;
+    border: none;
+    font-weight: 800;
+    text-transform: uppercase;
+    border-radius: 50px;
+    padding: 15px 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    /* The Add to Cart Glow */
+    box-shadow: 0 4px 20px rgba(255, 165, 0, 0.4);
+}
+
+.purchase-form .prime-btn:hover {
+    transform: translateY(-2px);
+    /* Make the glow stronger on hover */
+    box-shadow: 0 6px 30px rgba(255, 165, 0, 0.6);
+}
+@keyframes formSlideInSignup {
+    0% { opacity: 0; transform: translateX(50px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+/* =========================================
+   6. KEYFRAMES
+   ========================================= */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+@keyframes rotate-3d-1 {
+    0% { transform: translate(-50%, -50%) rotateX(60deg) rotateZ(0deg); }
+    100% { transform: translate(-50%, -50%) rotateX(60deg) rotateZ(360deg); }
+}
+@keyframes rotate-3d-2 {
+    0% { transform: translate(-50%, -50%) rotateX(-60deg) rotateZ(0deg); }
+    100% { transform: translate(-50%, -50%) rotateX(-60deg) rotateZ(-360deg); }
+}
+@keyframes spin-flat {
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes slideUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+    40% { transform: translateX(-50%) translateY(-10px); }
+    60% { transform: translateX(-50%) translateY(-5px); }
+}
+
+@keyframes appear {
+    from{
+        opacity: 0;
+        scale: 0.5;
+    }
+    to{
+        opacity: 1;
+        scale: 1;
+    }
+
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
