@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="cart-scope" style="padding: 40px 20px;">
+    <div class="glass-panel" style="max-width: 800px; margin: 0 auto 30px auto; padding: 40px;">
+        <h1 class="glow-text" style="text-align: center; margin-bottom: 30px;">Account Settings</h1>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+            <div style="text-align: left;">
+                <p style="color: #888; font-size: 0.8rem; margin-bottom: 5px;">USERNAME</p>
+                <h3 style="margin-bottom: 20px; font-size: 1.2rem;">{{ user.username }}</h3>
+                
+                <p style="color: #888; font-size: 0.8rem; margin-bottom: 5px;">EMAIL ADDRESS</p>
+                <h3 style="margin-bottom: 20px; font-size: 1.2rem;">{{ user.email|default:"Not Provided" }}</h3>
+                
+                <p style="color: #888; font-size: 0.8rem; margin-bottom: 5px;">MEMBER SINCE</p>
+                <h3 style="font-size: 1.2rem;">{{ user.date_joined|date:"d M Y" }}</h3>
+            </div>
+
+            <div style="background: rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 15px; border: 1px solid #333;">
+                <h4 style="color: #ffa500; margin-bottom: 10px; font-size: 0.9rem;">ACTIVE SHOPPING BAG</h4>
+                <p style="margin-bottom: 15px;">You have <strong>{{ cart_count }}</strong> item(s) waiting.</p>
+                {% if cart_count > 0 %}
+                    <a href="{% url 'cart_summary' %}" class="prime-btn checkout-glow-btn" style="padding: 10px 20px; font-size: 0.8rem; text-decoration: none;">VIEW BAG</a>
+                {% else %}
+                    <a href="{% url 'home' %}" style="color: #888; font-size: 0.8rem; text-decoration: underline;">Go Shopping</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="{% url 'home' %}" class="prime-btn checkout-glow-btn" style="display: inline-block; text-decoration: none;">BACK TO STORE</a>
+        </div>
+    </div>
+
+    <div class="glass-panel" style="max-width: 800px; margin: 0 auto; padding: 30px;">
+        <h4 style="color: #ffa500; border-bottom: 1px solid #333; padding-bottom: 15px; margin-bottom: 20px;">ORDER HISTORY</h4>
+        {% for order in recent_orders %}
+            <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding: 15px 0; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <span style="font-weight: 800; color: #fff;">Order #{{ order.id }}</span>
+                    <p style="font-size: 0.8rem; color: #888; margin-top: 5px;">Placed on {{ order.created_at|date:"d M Y" }}</p>
+                    <p style="font-size: 1rem; margin-top: 5px;">Total: ₹{{ order.total_amount }}</p>
+                </div>
+                <div style="text-align: right;">
+                    <span style="background: rgba(0, 255, 0, 0.1); color: #00ff00; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: 800;">
+                        {{ order.status|default:"Processing" }}
+                    </span>
+                </div>
+            </div>
+        {% empty %}
+            <div style="text-align: center; padding: 20px; color: #666;">
+                <p>No orders found yet.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -51,6 +51,7 @@ def login_view(request):
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import Headphone, CartItem
 
+@login_required(login_url='login')
 def add_to_cart(request, pk):
     product = get_object_or_404(Headphone, pk=pk)
     qty = int(request.POST.get('quantity', 1))
@@ -148,3 +149,16 @@ def order_history(request):
     # Fetch all orders for the current user, newest first
     orders = Order.objects.filter(user=request.user).order_by('-created_at')
     return render(request, 'order.html', {'orders': orders})
+
+
+@login_required(login_url='login')
+def account_details(request):
+    # Fetch data for the template
+    cart_count = CartItem.objects.filter(user=request.user).count()
+    orders = Order.objects.filter(user=request.user).order_by('-created_at')
+    
+    return render(request, 'account.html', {
+        'user': request.user,
+        'cart_count': cart_count,
+        'recent_orders': orders
+    })
